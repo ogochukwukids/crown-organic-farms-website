@@ -1,0 +1,166 @@
+backend:
+  name: git-gateway
+  branch: main
+
+# Enable editorial workflow for drafts
+publish_mode: editorial_workflow
+
+# Media folder configuration
+media_folder: "media/uploads"
+public_folder: "/media/uploads"
+
+# Site URL (update this after you get your Netlify URL)
+site_url: https://crownorganicfarms.netlify.app
+
+# Display URL for the CMS
+display_url: https://crownorganicfarms.netlify.app
+
+# Logo for the CMS login page
+logo_url: /images/logo-crown.png
+
+# Collections - Editable Content
+collections:
+  # Site Settings
+  - name: "settings"
+    label: "Site Settings"
+    files:
+      - name: "general"
+        label: "General Settings"
+        file: "content/settings/general.json"
+        fields:
+          - { label: "Site Title", name: "title", widget: "string" }
+          - { label: "Meta Description", name: "description", widget: "text" }
+          - { label: "WhatsApp Number", name: "whatsapp", widget: "string", hint: "Format: 2348012345678 (no + or spaces)" }
+          - { label: "Phone Number", name: "phone", widget: "string", hint: "Format: 08133962630" }
+          - { label: "Email", name: "email", widget: "string" }
+          - { label: "Facebook URL", name: "facebook", widget: "string" }
+          - { label: "Footer Text", name: "footerText", widget: "string" }
+
+  # Hero Section
+  - name: "hero"
+    label: "Hero Section"
+    files:
+      - name: "hero"
+        label: "Hero Content"
+        file: "content/hero/hero.json"
+        fields:
+          - { label: "Pre-headline", name: "preHeadline", widget: "string" }
+          - { label: "Headline", name: "headline", widget: "text" }
+          - { label: "Subheadline", name: "subheadline", widget: "text" }
+          - { label: "Primary Button Text", name: "primaryButton", widget: "string" }
+          - { label: "Secondary Button Text", name: "secondaryButton", widget: "string" }
+          - { label: "Background Image", name: "backgroundImage", widget: "image", required: false }
+
+  # About Section
+  - name: "about"
+    label: "About Section"
+    files:
+      - name: "about"
+        label: "About Content"
+        file: "content/about/about.json"
+        fields:
+          - { label: "Heading", name: "heading", widget: "string" }
+          - { label: "Body Text", name: "body", widget: "markdown" }
+          - { label: "Quote", name: "quote", widget: "string" }
+          - { label: "Quote Attribution", name: "quoteAttribution", widget: "string", required: false }
+          - { label: "About Image", name: "image", widget: "image", required: false }
+
+  # Products Section
+  - name: "products"
+    label: "Products"
+    folder: "content/products"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Product Name", name: "title", widget: "string" }
+      - { label: "Slug (URL-friendly name)", name: "slug", widget: "string", hint: "e.g., rabbit-meat-small" }
+      - { label: "Price", name: "price", widget: "string", hint: "e.g., ₦20,000 or ₦10,000/kg" }
+      - { label: "Description", name: "description", widget: "text" }
+      - { label: "Weight Info", name: "weight", widget: "string", required: false, hint: "e.g., Approx 1.5kg - 2kg" }
+      - { label: "Product Image", name: "image", widget: "image", required: false }
+      - { 
+          label: "Status", 
+          name: "status", 
+          widget: "select", 
+          options: ["available", "coming-soon"],
+          default: "available"
+      }
+      - { 
+          label: "Display Order", 
+          name: "order", 
+          widget: "number", 
+          value_type: "int",
+          default: 0,
+          hint: "Lower numbers appear first"
+      }
+
+  # FAQ Section
+  - name: "faq"
+    label: "FAQ"
+    folder: "content/faq"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Question", name: "question", widget: "string" }
+      - { label: "Slug (URL-friendly)", name: "slug", widget: "string" }
+      - { label: "Answer", name: "answer", widget: "markdown" }
+      - { 
+          label: "Display Order", 
+          name: "order", 
+          widget: "number", 
+          value_type: "int",
+          default: 0
+      }
+
+  # Contact Section
+  - name: "contact"
+    label: "Contact Information"
+    files:
+      - name: "contact"
+        label: "Contact Details"
+        file: "content/contact/contact.json"
+        fields:
+          - { label: "Phone Number", name: "phone", widget: "string" }
+          - { label: "WhatsApp Number", name: "whatsapp", widget: "string" }
+          - { label: "Email Address", name: "email", widget: "string" }
+          - { label: "Physical Address", name: "address", widget: "text" }
+          - label: "Working Hours"
+            name: "workingHours"
+            widget: "object"
+            fields:
+              - { label: "Monday - Friday", name: "weekdays", widget: "string" }
+              - { label: "Saturday", name: "saturday", widget: "string" }
+              - { label: "Sunday", name: "sunday", widget: "string" }
+
+  # Bank Details (for orders)
+  - name: "bank"
+    label: "Bank Details"
+    files:
+      - name: "bank"
+        label: "Payment Information"
+        file: "content/settings/bank.json"
+        fields:
+          - { label: "Bank Name", name: "bankName", widget: "string" }
+          - { label: "Account Name", name: "accountName", widget: "string" }
+          - { label: "Account Number", name: "accountNumber", widget: "string" }
+          - { label: "Payment Instructions", name: "instructions", widget: "text" }
+          - { label: "Delivery Note", name: "deliveryNote", widget: "text" }
+
+  # Why Choose Us / Features
+  - name: "features"
+    label: "Why Choose Us"
+    folder: "content/features"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Feature Title", name: "title", widget: "string" }
+      - { label: "Slug (URL-friendly)", name: "slug", widget: "string" }
+      - { label: "Description", name: "description", widget: "text" }
+      - { label: "Icon", name: "icon", widget: "select", options: ["leaf", "check", "shield", "truck"] }
+      - { 
+          label: "Display Order", 
+          name: "order", 
+          widget: "number", 
+          value_type: "int",
+          default: 0
+      }

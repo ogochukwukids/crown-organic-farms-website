@@ -1,0 +1,24 @@
+{
+  "name": "crown-organic-farms",
+  "version": "1.0.0",
+  "description": "Crown Organic Farms - Premium Organic Meat Website with Decap CMS",
+  "main": "index.html",
+  "scripts": {
+    "start": "echo 'Static site - open index.html in browser or serve with any static server'",
+    "build": "echo 'No build step required - this is a static HTML site'"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/crown-organic-farms.git"
+  },
+  "keywords": [
+    "organic",
+    "farming",
+    "meat",
+    "rabbit",
+    "decap-cms",
+    "netlify"
+  ],
+  "author": "Crown Organic Farms",
+  "license": "MIT"
+}
